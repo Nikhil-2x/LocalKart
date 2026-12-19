@@ -1,0 +1,732 @@
+# JSON-in-YAML: provisioned by Grafana at start-up. Explained in docs/SLO-AND-ALERTING.md
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "slo-burn",
+      "folder": "LocalKart",
+      "interval": "10s",
+      "rules": [
+        {
+          "uid": "lk-avail-fast",
+          "title": "Checkout availability: fast burn",
+          "condition": "B",
+          "for": "0s",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(slo:burn_rate:1m{slo=\"checkout_availability\"} > 6) and (slo:burn_rate:5m{slo=\"checkout_availability\"} > 6) and on() (sum(increase(traces_span_metrics_calls_total{journey=\"checkout\",span_kind=\"SPAN_KIND_SERVER\"}[1m])) > 3)",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "critical",
+            "incident": "checkout",
+            "signal": "availability"
+          },
+          "annotations": {
+            "summary": "Checkouts are failing; error budget burning at {{ printf \"%.0f\" $values.A.Value }}x",
+            "description": "At 6x, 8% of the 6h budget is spent every 5 minutes. Both 1m and 5m windows agree, so this is not a blip.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bspan.journey%3D%5C%22checkout%5C%22%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D~%5C%22frontend%7Ccheckoutservice%7Cpaymentservice%7Cshippingservice%5C%22%7D%20%7C~%20%5C%22%28%3Fi%29%5C%5C%5C%22severity%5C%5C%5C%22%3A%5C%5C%5C%22%28error%7Cwarn%29%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "10"
+          }
+        },
+        {
+          "uid": "lk-avail-slow",
+          "title": "Checkout availability: slow burn",
+          "condition": "B",
+          "for": "2m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(slo:burn_rate:5m{slo=\"checkout_availability\"} > 2) and (slo:burn_rate:30m{slo=\"checkout_availability\"} > 2) and on() (sum(increase(traces_span_metrics_calls_total{journey=\"checkout\",span_kind=\"SPAN_KIND_SERVER\"}[1m])) > 3)",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "warning",
+            "incident": "checkout",
+            "signal": "availability"
+          },
+          "annotations": {
+            "summary": "Checkout errors are steadily eating the error budget ({{ printf \"%.1f\" $values.A.Value }}x)",
+            "description": "Low-grade failures that a fast-burn page would miss.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bspan.journey%3D%5C%22checkout%5C%22%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D~%5C%22frontend%7Ccheckoutservice%7Cpaymentservice%7Cshippingservice%5C%22%7D%20%7C~%20%5C%22%28%3Fi%29%5C%5C%5C%22severity%5C%5C%5C%22%3A%5C%5C%5C%22%28error%7Cwarn%29%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "10"
+          }
+        },
+        {
+          "uid": "lk-latency-burn",
+          "title": "Checkout latency: SLO burn",
+          "condition": "B",
+          "for": "1m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(slo:burn_rate:5m{slo=\"checkout_latency\"} > 3) and (slo:burn_rate:30m{slo=\"checkout_latency\"} > 3) and on() (sum(increase(traces_span_metrics_calls_total{journey=\"checkout\",span_kind=\"SPAN_KIND_SERVER\"}[1m])) > 3)",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "warning",
+            "incident": "checkout",
+            "signal": "latency"
+          },
+          "annotations": {
+            "summary": "More than 15% of checkouts are slower than 250ms",
+            "description": "Burn rate {{ printf \"%.1f\" $values.A.Value }}x. Open the trace link and look for the widest bar.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bspan.journey%3D%5C%22checkout%5C%22%20%26%26%20duration%3E250ms%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D~%5C%22frontend%7Ccheckoutservice%7Cpaymentservice%7Cshippingservice%5C%22%7D%20%7C~%20%5C%22%28%3Fi%29%5C%5C%5C%22severity%5C%5C%5C%22%3A%5C%5C%5C%22%28error%7Cwarn%29%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "11"
+          }
+        },
+        {
+          "uid": "lk-payment-burn",
+          "title": "Payment success: SLO burn",
+          "condition": "B",
+          "for": "0s",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(slo:burn_rate:1m{slo=\"payment_success\"} > 6) and (slo:burn_rate:5m{slo=\"payment_success\"} > 6) and on() (sum(increase(traces_span_metrics_calls_total{journey=\"checkout\",span_kind=\"SPAN_KIND_SERVER\"}[1m])) > 3)",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "critical",
+            "incident": "checkout",
+            "signal": "payment"
+          },
+          "annotations": {
+            "summary": "Customers cannot pay, even after retries",
+            "description": "Payment failures are reaching customers; burn rate {{ printf \"%.0f\" $values.A.Value }}x.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22paymentservice%5C%22%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22paymentservice%5C%22%7D%20%7C%3D%20%5C%22processor_unavailable%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "12"
+          }
+        }
+      ]
+    },
+    {
+      "orgId": 1,
+      "name": "silent-failures",
+      "folder": "LocalKart",
+      "interval": "10s",
+      "rules": [
+        {
+          "uid": "lk-wrong-charge",
+          "title": "Silent failure: customers charged the wrong amount",
+          "condition": "B",
+          "for": "0s",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "sum(increase(localkart_audit_orders_total{result=~\"overcharged|undercharged\"}[5m])) > 1",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "critical",
+            "incident": "order-integrity",
+            "signal": "correctness"
+          },
+          "annotations": {
+            "summary": "HTTP 200 orders are being charged an amount different from the page total",
+            "description": "The mystery shopper compares the order page with the payment log. RED metrics stay green for this fault.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22checkoutservice%5C%22%20%26%26%20name%3D%5C%22hipstershop.CheckoutService/PlaceOrder%5C%22%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22sentinel%5C%22%7D%20%7C%3D%20%5C%22charged%5C%22%20%7C%20json%20%7C%20audit_result%3D~%5C%22overcharged%7Cundercharged%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "13"
+          }
+        },
+        {
+          "uid": "lk-charged-no-order",
+          "title": "Silent failure: charged but no order",
+          "condition": "B",
+          "for": "0s",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "increase(localkart_ledger_charged_no_order_total[2m]) > 1",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "critical",
+            "incident": "checkout",
+            "signal": "correctness"
+          },
+          "annotations": {
+            "summary": "Money taken without an order",
+            "description": "The payment log has successful charges whose trace never reached 'order placed'. These customers need refunds.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bspan.journey%3D%5C%22checkout%5C%22%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22sentinel%5C%22%7D%20%7C%3D%20%5C%22charged_no_order%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "32"
+          }
+        }
+      ]
+    },
+    {
+      "orgId": 1,
+      "name": "causes",
+      "folder": "LocalKart",
+      "interval": "10s",
+      "rules": [
+        {
+          "uid": "lk-dependency",
+          "title": "Checkout dependency failing",
+          "condition": "B",
+          "for": "0s",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "localkart:dependency_error_ratio:2m{dependency!=\"PaymentService\"} > 0.1",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "warning",
+            "incident": "checkout",
+            "signal": "dependency"
+          },
+          "annotations": {
+            "summary": "{{ $labels.dependency }}/{{ $labels.method }} is failing for checkoutservice",
+            "description": "This names the broken hop. Grouped with the checkout SLO alerts so a cascade is one notification.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22checkoutservice%5C%22%20%26%26%20kind%3Dclient%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D~%5C%22frontend%7Ccheckoutservice%7Cpaymentservice%7Cshippingservice%5C%22%7D%20%7C~%20%5C%22%28%3Fi%29%5C%5C%5C%22severity%5C%5C%5C%22%3A%5C%5C%5C%22%28error%7Cwarn%29%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "31"
+          }
+        },
+        {
+          "uid": "lk-retry-storm",
+          "title": "Retry storm on payments",
+          "condition": "B",
+          "for": "1m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "localkart:payment_retry_amplification:2m > 1.6",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "warning",
+            "incident": "checkout",
+            "signal": "retry"
+          },
+          "annotations": {
+            "summary": "{{ printf \"%.1f\" $values.A.Value }} payment calls per order",
+            "description": "Healthy is about 1.1. Retries are amplifying load on a struggling dependency.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22checkoutservice%5C%22%20%26%26%20name%3D%5C%22hipstershop.PaymentService/Charge%5C%22%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22checkoutservice%5C%22%7D%20%7C%3D%20%5C%22payment_retry%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "21"
+          }
+        },
+        {
+          "uid": "lk-payment-processor",
+          "title": "Payment processor degraded",
+          "condition": "B",
+          "for": "3m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "localkart:payment_attempt_error_ratio:5m > 0.05",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "info",
+            "incident": "payment-processor",
+            "signal": "payment"
+          },
+          "annotations": {
+            "summary": "Processor is rejecting attempts as UNAVAILABLE",
+            "description": "Upstream problem, absorbed by retries. Ticket only: the payment success SLO pages if customers notice.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22paymentservice%5C%22%20%26%26%20status%3Derror%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22paymentservice%5C%22%7D%20%7C%3D%20%5C%22processor_unavailable%5C%22%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "20"
+          }
+        },
+        {
+          "uid": "lk-memory-leak",
+          "title": "Memory leak: service will run out of memory",
+          "condition": "B",
+          "for": "5m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(localkart:memory_growth_bytes_per_second:10m{compose_service=~\".+service|frontend\"} > 5000) and on(compose_service) (max by (compose_service) (container_memory_usage_total_bytes) + 7200 * localkart:memory_growth_bytes_per_second:10m > max by (compose_service) (container_memory_usage_limit_bytes))",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "warning",
+            "incident": "memory",
+            "signal": "memory"
+          },
+          "annotations": {
+            "summary": "{{ $labels.compose_service }} reaches its memory limit within 2 hours",
+            "description": "Steady 10-minute growth, extrapolated to the container limit. Open the Pyroscope panel to see which function holds the memory.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22productcatalogservice%5C%22%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22productcatalogservice%5C%22%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "22"
+          }
+        },
+        {
+          "uid": "lk-memory-high",
+          "title": "Memory saturation",
+          "condition": "B",
+          "for": "2m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "localkart:container_memory_used_ratio{compose_service=~\".+service|frontend\"} > 0.85",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "critical",
+            "incident": "memory",
+            "signal": "memory"
+          },
+          "annotations": {
+            "summary": "{{ $labels.compose_service }} is above 85% of its memory limit",
+            "description": "An OOM kill is imminent.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7Bresource.service.name%3D%5C%22productcatalogservice%5C%22%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22productcatalogservice%5C%22%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room",
+            "__dashboardUid__": "localkart-war-room",
+            "__panelId__": "22"
+          }
+        }
+      ]
+    },
+    {
+      "orgId": 1,
+      "name": "meta",
+      "folder": "LocalKart",
+      "interval": "10s",
+      "rules": [
+        {
+          "uid": "lk-telemetry-blind",
+          "title": "Telemetry pipeline is blind",
+          "condition": "B",
+          "for": "2m",
+          "noDataState": "OK",
+          "execErrState": "KeepLast",
+          "data": [
+            {
+              "refId": "A",
+              "datasourceUid": "prometheus",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "model": {
+                "refId": "A",
+                "expr": "(absent(up{job=\"otel-collector\"} == 1)) or (absent(traces_span_metrics_calls_total{service_name=\"frontend\"}))",
+                "instant": true,
+                "range": false
+              }
+            },
+            {
+              "refId": "B",
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "type": "threshold",
+                "expression": "A",
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "type": "gt",
+                      "params": [
+                        0
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "labels": {
+            "severity": "critical",
+            "incident": "observability",
+            "signal": "telemetry"
+          },
+          "annotations": {
+            "summary": "No span metrics: every other alert is now unreliable",
+            "description": "Silence is not health. Check otel-collector first.",
+            "traces_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22tempo%22%2C%22uid%22%3A%22tempo%22%7D%2C%22queryType%22%3A%22traceql%22%2C%22query%22%3A%22%7B%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "logs_url": "http://localhost:3000/explore?schemaVersion=1&orgId=1&panes=%7B%22a%22%3A%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22loki%22%2C%22uid%22%3A%22loki%22%7D%2C%22expr%22%3A%22%7Bservice_name%3D%5C%22otel-collector%5C%22%7D%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-30m%22%2C%22to%22%3A%22now%22%7D%7D%7D",
+            "triage_url": "http://localhost:8090/triage",
+            "runbook_url": "http://localhost:3000/d/localkart-war-room"
+          }
+        }
+      ]
+    }
+  ]
+}

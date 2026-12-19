@@ -67,7 +67,7 @@ if(process.env.ENABLE_TRACING == "1") {
 
   const opentelemetry = require('@opentelemetry/sdk-node');
 
-  const { OTLPTraceExporter } = require('@opentelemetry/exporter-otlp-grpc');
+  const { OTLPTraceExporter } = require('@opentelemetry/exporter-trace-otlp-grpc');
 
   const rawCollectorAddr = (process.env.COLLECTOR_SERVICE_ADDR || process.env.OTEL_EXPORTER_OTLP_ENDPOINT || '').trim();
   const collectorUrl = rawCollectorAddr

@@ -65,6 +65,7 @@ namespace cartservice
                     .ConfigureResource(resource => resource.AddService("cartservice"))
                     .WithTracing(tracing => tracing
                         .AddAspNetCoreInstrumentation()
+                        .AddSource(RedisCartStore.ActivitySourceName)
                         .AddOtlpExporter());
             }
         }

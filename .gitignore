@@ -27,3 +27,20 @@ pkg/
 release/wi-kubernetes-manifests.yaml
 vendor/
 gha-creds-*.json
+.baseline/
+__pycache__/
+
+# AI assistant skills and local settings (reinstall from skills-lock.json)
+.agents/
+.claude/
+
+# Secrets and local overrides
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# Logs, archives and OS files
+*.log
+*.zip
+Thumbs.db

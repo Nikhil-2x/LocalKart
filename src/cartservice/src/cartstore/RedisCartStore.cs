@@ -13,6 +13,7 @@
 // limitations under the License.
 
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Grpc.Core;
@@ -23,6 +24,11 @@ namespace cartservice.cartstore
 {
     public class RedisCartStore : ICartStore
     {
+        // Redis calls get their own spans, so a slow cart request shows whether
+        // the time went to Redis or to our own code.
+        public const string ActivitySourceName = "cartservice.redis";
+        private static readonly ActivitySource Source = new(ActivitySourceName);
+
         private readonly IDistributedCache _cache;
 
         public RedisCartStore(IDistributedCache cache)
@@ -36,7 +42,7 @@ namespace cartservice.cartstore
             try
             {
                 Hipstershop.Cart cart;
-                var value = await _cache.GetAsync(userId);
+                var value = await ReadAsync(userId);
                 if (value == null)
                 {
                     cart = new Hipstershop.Cart();
@@ -56,7 +62,7 @@ namespace cartservice.cartstore
                         existingItem.Quantity += quantity;
                     }
                 }
-                await _cache.SetAsync(userId, cart.ToByteArray());
+                await WriteAsync(userId, cart.ToByteArray());
             }
             catch (Exception ex)
             {
@@ -70,7 +76,7 @@ namespace cartservice.cartstore
             try
             {
                 var cart = new Hipstershop.Cart();
-                await _cache.SetAsync(userId, cart.ToByteArray());
+                await WriteAsync(userId, cart.ToByteArray());
             }
             catch (Exception ex)
             {
@@ -83,13 +89,8 @@ namespace cartservice.cartstore
 
             try
             {
-                if (Environment.GetEnvironmentVariable("FAULT_SLOW_REDIS") == "1")
-                {
-                    // Model a slow cache lookup under checkout traffic.
-                    await Task.Delay(250);
-                }
                 // Access the cart from the cache
-                var value = await _cache.GetAsync(userId);
+                var value = await ReadAsync(userId);
 
                 if (value != null)
                 {
@@ -103,6 +104,26 @@ namespace cartservice.cartstore
             {
                 throw new RpcException(new Status(StatusCode.FailedPrecondition, $"Can't access cart storage. {ex}"));
             }
+        }
+
+        private async Task<byte[]> ReadAsync(string userId)
+        {
+            using var span = StartRedisSpan("HMGET");
+            return await _cache.GetAsync(userId);
+        }
+
+        private async Task WriteAsync(string userId, byte[] value)
+        {
+            using var span = StartRedisSpan("HSET");
+            await _cache.SetAsync(userId, value);
+        }
+
+        private static Activity StartRedisSpan(string operation)
+        {
+            var span = Source.StartActivity($"redis {operation}", ActivityKind.Client);
+            span?.SetTag("db.system.name", "redis");
+            span?.SetTag("db.operation.name", operation);
+            return span;
         }
 
         public bool Ping()

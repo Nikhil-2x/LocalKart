@@ -1,0 +1,175 @@
+# SLI recording rules. Generated pattern: one ratio per SLI per burn-rate window.
+# sli:<journey>:error_ratio<window> is always 'fraction of BAD events' (0 = perfect).
+# The SLO window is 6h because Prometheus retention in this stack is 8h.
+groups:
+  - name: slo-objectives
+    interval: 15s
+    rules:
+      - record: slo:objective:ratio
+        expr: |
+          vector(0.99)
+        labels:
+          slo: checkout_availability
+      - record: slo:objective:ratio
+        expr: |
+          vector(0.95)
+        labels:
+          slo: checkout_latency
+      - record: slo:objective:ratio
+        expr: |
+          vector(0.99)
+        labels:
+          slo: payment_success
+      - record: slo:objective:ratio
+        expr: |
+          vector(0.995)
+        labels:
+          slo: order_correctness
+  - name: sli-1m
+    interval: 5s
+    rules:
+      - record: slo:error_ratio:1m
+        expr: |
+          (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[1m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[1m])) > 0)
+        labels:
+          slo: checkout_availability
+      - record: slo:error_ratio:1m
+        expr: |
+          1 - (sum(increase(traces_span_metrics_duration_milliseconds_bucket{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",le="250.0"}[1m]))
+          / (sum(increase(traces_span_metrics_duration_milliseconds_count{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[1m])) > 0))
+        labels:
+          slo: checkout_latency
+      - record: slo:error_ratio:1m
+        expr: |
+          clamp_min(1 - (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT",span_name="hipstershop.PaymentService/Charge",status_code!="STATUS_CODE_ERROR"}[1m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_SERVER",span_name="hipstershop.CheckoutService/PlaceOrder"}[1m])) > 0), 0)
+        labels:
+          slo: payment_success
+      - record: slo:error_ratio:1m
+        expr: |
+          sum(increase(localkart_audit_orders_total{result=~"overcharged|undercharged|charged_no_order"}[1m]))
+          / (sum(increase(localkart_audit_orders_total{result!~"unverified|order_failed"}[1m])) > 0)
+        labels:
+          slo: order_correctness
+  - name: sli-5m
+    interval: 5s
+    rules:
+      - record: slo:error_ratio:5m
+        expr: |
+          (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[5m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[5m])) > 0)
+        labels:
+          slo: checkout_availability
+      - record: slo:error_ratio:5m
+        expr: |
+          1 - (sum(increase(traces_span_metrics_duration_milliseconds_bucket{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",le="250.0"}[5m]))
+          / (sum(increase(traces_span_metrics_duration_milliseconds_count{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[5m])) > 0))
+        labels:
+          slo: checkout_latency
+      - record: slo:error_ratio:5m
+        expr: |
+          clamp_min(1 - (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT",span_name="hipstershop.PaymentService/Charge",status_code!="STATUS_CODE_ERROR"}[5m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_SERVER",span_name="hipstershop.CheckoutService/PlaceOrder"}[5m])) > 0), 0)
+        labels:
+          slo: payment_success
+      - record: slo:error_ratio:5m
+        expr: |
+          sum(increase(localkart_audit_orders_total{result=~"overcharged|undercharged|charged_no_order"}[5m]))
+          / (sum(increase(localkart_audit_orders_total{result!~"unverified|order_failed"}[5m])) > 0)
+        labels:
+          slo: order_correctness
+  - name: sli-30m
+    interval: 15s
+    rules:
+      - record: slo:error_ratio:30m
+        expr: |
+          (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[30m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[30m])) > 0)
+        labels:
+          slo: checkout_availability
+      - record: slo:error_ratio:30m
+        expr: |
+          1 - (sum(increase(traces_span_metrics_duration_milliseconds_bucket{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",le="250.0"}[30m]))
+          / (sum(increase(traces_span_metrics_duration_milliseconds_count{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[30m])) > 0))
+        labels:
+          slo: checkout_latency
+      - record: slo:error_ratio:30m
+        expr: |
+          clamp_min(1 - (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT",span_name="hipstershop.PaymentService/Charge",status_code!="STATUS_CODE_ERROR"}[30m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_SERVER",span_name="hipstershop.CheckoutService/PlaceOrder"}[30m])) > 0), 0)
+        labels:
+          slo: payment_success
+      - record: slo:error_ratio:30m
+        expr: |
+          sum(increase(localkart_audit_orders_total{result=~"overcharged|undercharged|charged_no_order"}[30m]))
+          / (sum(increase(localkart_audit_orders_total{result!~"unverified|order_failed"}[30m])) > 0)
+        labels:
+          slo: order_correctness
+  - name: sli-6h
+    interval: 15s
+    rules:
+      - record: slo:error_ratio:6h
+        expr: |
+          (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[6h])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[6h])) > 0)
+        labels:
+          slo: checkout_availability
+      - record: slo:error_ratio:6h
+        expr: |
+          1 - (sum(increase(traces_span_metrics_duration_milliseconds_bucket{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER",le="250.0"}[6h]))
+          / (sum(increase(traces_span_metrics_duration_milliseconds_count{service_name="frontend",journey="checkout",span_kind="SPAN_KIND_SERVER"}[6h])) > 0))
+        labels:
+          slo: checkout_latency
+      - record: slo:error_ratio:6h
+        expr: |
+          clamp_min(1 - (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT",span_name="hipstershop.PaymentService/Charge",status_code!="STATUS_CODE_ERROR"}[6h])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_SERVER",span_name="hipstershop.CheckoutService/PlaceOrder"}[6h])) > 0), 0)
+        labels:
+          slo: payment_success
+      - record: slo:error_ratio:6h
+        expr: |
+          sum(increase(localkart_audit_orders_total{result=~"overcharged|undercharged|charged_no_order"}[6h]))
+          / (sum(increase(localkart_audit_orders_total{result!~"unverified|order_failed"}[6h])) > 0)
+        labels:
+          slo: order_correctness
+  - name: slo-derived
+    interval: 5s
+    rules:
+      - record: slo:burn_rate:1m
+        expr: |
+          slo:error_ratio:1m / on(slo) (1 - slo:objective:ratio)
+      - record: slo:burn_rate:5m
+        expr: |
+          slo:error_ratio:5m / on(slo) (1 - slo:objective:ratio)
+      - record: slo:burn_rate:30m
+        expr: |
+          slo:error_ratio:30m / on(slo) (1 - slo:objective:ratio)
+      - record: slo:error_budget_remaining:ratio
+        expr: |
+          1 - slo:error_ratio:6h / on(slo) (1 - slo:objective:ratio)
+  - name: fault-signals
+    interval: 5s
+    rules:
+      - record: localkart:payment_attempt_error_ratio:5m
+        expr: |
+          (sum(increase(traces_span_metrics_calls_total{service_name="paymentservice",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[5m])) or vector(0))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="paymentservice",span_kind="SPAN_KIND_SERVER"}[5m])) > 0)
+      - record: localkart:payment_retry_amplification:2m
+        expr: |
+          sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT",span_name="hipstershop.PaymentService/Charge"}[2m]))
+          / (sum(increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_SERVER",span_name="hipstershop.CheckoutService/PlaceOrder"}[2m])) > 0)
+      - record: localkart:dependency_error_ratio:2m
+        expr: |
+          label_replace(label_replace(
+          sum by (span_name) (increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT",status_code="STATUS_CODE_ERROR"}[2m]))
+          / sum by (span_name) (increase(traces_span_metrics_calls_total{service_name="checkoutservice",span_kind="SPAN_KIND_CLIENT"}[2m])),
+          "dependency", "$1", "span_name", "hipstershop[.](.*)/.*"), "method", "$1", "span_name", ".*/(.*)")
+      - record: localkart:container_memory_used_ratio
+        expr: |
+          max by (compose_service) (container_memory_percent_ratio) / 100
+      - record: localkart:memory_growth_bytes_per_second:10m
+        expr: |
+          # Runtimes grow while warming up, so ignore the first 15 minutes.
+          max by (compose_service) (deriv(container_memory_usage_total_bytes[10m]))
+          and on(compose_service) max by (compose_service) (container_uptime_seconds) > 900

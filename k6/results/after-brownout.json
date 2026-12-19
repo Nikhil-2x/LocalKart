@@ -1,0 +1,14 @@
+{
+  "testid": "after-brownout",
+  "orders": 300,
+  "orders_per_second": 9.999708633156377,
+  "checkout_ms": {
+    "p(95)": 20.179574700000014,
+    "p(99)": 31.980367629999215,
+    "max": 131.708484,
+    "avg": 8.814148650000005,
+    "med": 6.1028804999999995
+  },
+  "order_success_rate": 0.08666666666666667,
+  "dropped_iterations": 0
+}

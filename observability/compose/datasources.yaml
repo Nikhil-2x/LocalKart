@@ -35,9 +35,33 @@ datasources:
     jsonData:
       tracesToLogsV2:
         datasourceUid: loki
-        filterByTraceID: true
-        filterBySpanID: true
+        spanStartTimeShift: -1m
+        spanEndTimeShift: 1m
+        customQuery: true
+        query: '{service_name=~".+service|frontend"} |= "$${__trace.traceId}"'
       tracesToMetrics:
         datasourceUid: prometheus
+        spanStartTimeShift: -10m
+        spanEndTimeShift: 10m
+        tags: [{key: service.name, value: service_name}]
+        queries:
+          - name: Request rate
+            query: 'sum by (span_name) (rate(traces_span_metrics_calls_total{$$__tags}[1m]))'
+          - name: Error ratio
+            query: 'sum(rate(traces_span_metrics_calls_total{$$__tags,status_code="STATUS_CODE_ERROR"}[1m])) / sum(rate(traces_span_metrics_calls_total{$$__tags}[1m]))'
+          - name: p95 latency (ms)
+            query: 'histogram_quantile(0.95, sum by (le) (rate(traces_span_metrics_duration_milliseconds_bucket{$$__tags}[1m])))'
+      tracesToProfiles:
+        datasourceUid: pyroscope
+        tags: [{key: service.name, value: service_name}]
+        profileTypeId: 'memory:inuse_space:bytes:space:bytes'
       serviceMap:
         datasourceUid: prometheus
+      nodeGraph:
+        enabled: true
+  # Only answers when the stack runs with --profile profiling.
+  - name: Pyroscope
+    type: grafana-pyroscope-datasource
+    uid: pyroscope
+    access: proxy
+    url: http://pyroscope:4040

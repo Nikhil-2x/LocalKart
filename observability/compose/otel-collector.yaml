@@ -5,20 +5,64 @@ receivers:
         endpoint: 0.0.0.0:4317
       http:
         endpoint: 0.0.0.0:4318
+  # Container memory / CPU. This is what makes the gradual catalog leak visible
+  # in Prometheus (Pyroscope then names the allocating function).
+  docker_stats:
+    endpoint: unix:///var/run/docker.sock
+    api_version: "1.44"
+    collection_interval: 15s
+    container_labels_to_metric_labels:
+      com.docker.compose.service: compose_service
+      com.docker.compose.project: compose_project
+    metrics:
+      container.memory.usage.limit: {enabled: true}
+      container.memory.usage.total: {enabled: true}
+      container.memory.percent: {enabled: true}
+      container.cpu.utilization: {enabled: true}
+      container.restarts: {enabled: true}
+      container.uptime: {enabled: true}
 
 processors:
   memory_limiter:
     check_interval: 1s
-    limit_mib: 180
-    spike_limit_mib: 40
+    limit_mib: 400
+    spike_limit_mib: 80
   batch:
-    timeout: 5s
+    timeout: 2s
+  # The frontend names every span just "GET"/"POST". Map the raw path onto a
+  # small, bounded `journey` attribute so SLIs can be sliced per user journey
+  # without putting unbounded URLs into Prometheus labels.
+  transform/journey:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        conditions:
+          - resource.attributes["service.name"] == "frontend" and kind == SPAN_KIND_SERVER
+        statements:
+          - set(attributes["journey"], "other")
+          - set(attributes["journey"], "home") where attributes["url.path"] == "/"
+          - set(attributes["journey"], "browse") where IsMatch(attributes["url.path"], "^/product/")
+          - set(attributes["journey"], "cart") where attributes["url.path"] == "/cart"
+          - set(attributes["journey"], "checkout") where attributes["url.path"] == "/cart/checkout"
+  filter/localkart:
+    error_mode: ignore
+    metrics:
+      datapoint:
+        - resource.attributes["compose_project"] != "localkart"
 
 connectors:
   spanmetrics:
+    metrics_flush_interval: 5s
+    histogram:
+      explicit:
+        # 250ms and 500ms are SLO thresholds, so they must be exact bucket edges.
+        buckets: [2ms, 5ms, 10ms, 25ms, 50ms, 100ms, 150ms, 200ms, 250ms, 300ms, 400ms, 500ms, 750ms, 1s, 2s, 5s, 10s]
+    dimensions:
+      - name: journey
     exemplars:
       enabled: true
-  servicegraph: {}
+  servicegraph:
+    metrics_flush_interval: 5s
 
 exporters:
   otlp/tempo:
@@ -28,6 +72,13 @@ exporters:
   prometheus:
     endpoint: 0.0.0.0:8889
     enable_open_metrics: true
+    resource_to_telemetry_conversion:
+      enabled: false
+  # Separate exporter: container metadata lives in resource attributes.
+  prometheus/docker:
+    endpoint: 0.0.0.0:8890
+    resource_to_telemetry_conversion:
+      enabled: true
   otlphttp/loki:
     endpoint: http://loki:3100/otlp
 
@@ -35,12 +86,16 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter, transform/journey, batch]
       exporters: [otlp/tempo, spanmetrics, servicegraph]
     metrics:
       receivers: [otlp, spanmetrics, servicegraph]
       processors: [memory_limiter, batch]
       exporters: [prometheus]
+    metrics/docker:
+      receivers: [docker_stats]
+      processors: [memory_limiter, filter/localkart, batch]
+      exporters: [prometheus/docker]
     logs:
       receivers: [otlp]
       processors: [memory_limiter, batch]

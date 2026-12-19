@@ -1,0 +1,14 @@
+{
+  "testid": "before",
+  "orders": 450,
+  "orders_per_second": 9.906131250354825,
+  "checkout_ms": {
+    "med": 262.37241700000004,
+    "p(95)": 269.10448685,
+    "p(99)": 276.81109044999994,
+    "max": 286.847247,
+    "avg": 262.84458888222207
+  },
+  "order_success_rate": 1,
+  "dropped_iterations": 0
+}

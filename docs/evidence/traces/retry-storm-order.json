@@ -1,0 +1,493 @@
+{
+ "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+ "spans": [
+  {
+   "service": "frontend",
+   "name": "POST",
+   "kind": "server",
+   "spanId": "74ce437ca8bd120b",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 263.240838,
+   "status": "error"
+  },
+  {
+   "service": "frontend",
+   "name": "hipstershop.CheckoutService/PlaceOrder",
+   "kind": "client",
+   "spanId": "29fda420835f9855",
+   "parentSpanId": "74ce437ca8bd120b",
+   "durationMs": 262.566143,
+   "status": "error"
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CheckoutService/PlaceOrder",
+   "kind": "server",
+   "spanId": "10439585cdbfde88",
+   "parentSpanId": "29fda420835f9855",
+   "durationMs": 261.938044,
+   "status": "error"
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CartService/GetCart",
+   "kind": "client",
+   "spanId": "70277e585e34aaae",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 254.33386,
+   "status": null
+  },
+  {
+   "service": "cartservice",
+   "name": "POST /hipstershop.CartService/GetCart",
+   "kind": "server",
+   "spanId": "9721101e66a5bc70",
+   "parentSpanId": "70277e585e34aaae",
+   "durationMs": 253.585,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.ProductCatalogService/GetProduct",
+   "kind": "client",
+   "spanId": "1adb4849b31ec011",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 0.649812,
+   "status": null
+  },
+  {
+   "service": "productcatalogservice",
+   "name": "hipstershop.ProductCatalogService/GetProduct",
+   "kind": "server",
+   "spanId": "6fa41559061214ff",
+   "parentSpanId": "1adb4849b31ec011",
+   "durationMs": 0.194819,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.ShippingService/GetQuote",
+   "kind": "client",
+   "spanId": "e278b46499dc4323",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 0.714456,
+   "status": null
+  },
+  {
+   "service": "shippingservice",
+   "name": "hipstershop.ShippingService/GetQuote",
+   "kind": "server",
+   "spanId": "530f37c185dc422f",
+   "parentSpanId": "e278b46499dc4323",
+   "durationMs": 0.217862,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CurrencyService/Convert",
+   "kind": "client",
+   "spanId": "81b11a9b846171a4",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 1.313566,
+   "status": null
+  },
+  {
+   "service": "currencyservice",
+   "name": "grpc.hipstershop.CurrencyService/Convert",
+   "kind": "server",
+   "spanId": "48efe0992f0c5368",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.155904,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.PaymentService/Charge",
+   "kind": "client",
+   "spanId": "7a673afda6fa9c71",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 1.991985,
+   "status": "error"
+  },
+  {
+   "service": "paymentservice",
+   "name": "grpc.hipstershop.PaymentService/Charge",
+   "kind": "server",
+   "spanId": "6b4740db7e289511",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.468224,
+   "status": "error"
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.PaymentService/Charge",
+   "kind": "client",
+   "spanId": "10e226b2a73f396c",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 0.858242,
+   "status": "error"
+  },
+  {
+   "service": "paymentservice",
+   "name": "grpc.hipstershop.PaymentService/Charge",
+   "kind": "server",
+   "spanId": "293603f80d9c511f",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.20864,
+   "status": "error"
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.PaymentService/Charge",
+   "kind": "client",
+   "spanId": "171cb1cacf3bbd4c",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 0.709852,
+   "status": "error"
+  },
+  {
+   "service": "paymentservice",
+   "name": "grpc.hipstershop.PaymentService/Charge",
+   "kind": "server",
+   "spanId": "4f05b7b4be8042d2",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.181504,
+   "status": "error"
+  },
+  {
+   "service": "paymentservice",
+   "name": "grpc.hipstershop.PaymentService/Charge",
+   "kind": "server",
+   "spanId": "5103ed8e1a9464c6",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.172032,
+   "status": "error"
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.PaymentService/Charge",
+   "kind": "client",
+   "spanId": "f08ff82cf4474868",
+   "parentSpanId": "10439585cdbfde88",
+   "durationMs": 0.667683,
+   "status": "error"
+  }
+ ],
+ "logs": [
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "4a4f62a2-681e-4d34-ac4c-71d829803f62",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "message": "request started",
+    "session": "3c4b54af-4c8e-4039-adc3-d849156bcfea",
+    "severity": "debug",
+    "span_id": "74ce437ca8bd120b",
+    "timestamp": "2026-12-19T08:51:17.783839624Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "4a4f62a2-681e-4d34-ac4c-71d829803f62",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "message": "placing order",
+    "session": "3c4b54af-4c8e-4039-adc3-d849156bcfea",
+    "severity": "debug",
+    "span_id": "74ce437ca8bd120b",
+    "timestamp": "2026-12-19T08:51:17.783906111Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "message": "[PlaceOrder] user_id=\"3c4b54af-4c8e-4039-adc3-d849156bcfea\" user_currency=\"INR\"",
+    "severity": "info",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:17.784523309Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "cartservice",
+   "line": {
+    "severity": "info",
+    "message": "GetCart",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "9721101e66a5bc70"
+   }
+  },
+  {
+   "service": "productcatalogservice",
+   "line": {
+    "extra_latency_ms": 0,
+    "message": "[GetProduct] found product",
+    "product_id": "9SIQT8TOJO",
+    "severity": "info",
+    "span_id": "6fa41559061214ff",
+    "timestamp": "2026-12-19T08:51:18.039415036Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "shippingservice",
+   "line": {
+    "message": "[GetQuote] received request",
+    "severity": "info",
+    "span_id": "530f37c185dc422f",
+    "timestamp": "2026-12-19T08:51:18.040184668Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "shippingservice",
+   "line": {
+    "message": "[GetQuote] completed request",
+    "severity": "info",
+    "span_id": "530f37c185dc422f",
+    "timestamp": "2026-12-19T08:51:18.04024155Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "currencyservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670278041,
+    "pid": 1,
+    "hostname": "defe1ad316e6",
+    "name": "currencyservice-server",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "48efe0992f0c5368",
+    "message": "conversion request successful"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "charged_units": 851,
+    "currency_code": "INR",
+    "fault": "inr_total_mismatch",
+    "message": "checkout total adjusted",
+    "severity": "warning",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:18.0418652Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670278043,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "6b4740db7e289511",
+    "currency_code": "INR",
+    "message": "PaymentService#Charge invoked"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "warn",
+    "time": 1797670278043,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "component": "charge",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "6b4740db7e289511",
+    "fault": "processor_unavailable",
+    "currency_code": "INR",
+    "message": "Payment processor temporarily unavailable"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "attempt": 1,
+    "fault": "payment_retry",
+    "message": "charge failed: rpc error: code = Unavailable desc = Payment processor temporarily unavailable",
+    "severity": "warning",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:18.043952282Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670278044,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "293603f80d9c511f",
+    "currency_code": "INR",
+    "message": "PaymentService#Charge invoked"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "warn",
+    "time": 1797670278044,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "component": "charge",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "293603f80d9c511f",
+    "fault": "processor_unavailable",
+    "currency_code": "INR",
+    "message": "Payment processor temporarily unavailable"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "attempt": 2,
+    "fault": "payment_retry",
+    "message": "charge failed: rpc error: code = Unavailable desc = Payment processor temporarily unavailable",
+    "severity": "warning",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:18.044869433Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670278045,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "4f05b7b4be8042d2",
+    "currency_code": "INR",
+    "message": "PaymentService#Charge invoked"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "warn",
+    "time": 1797670278045,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "component": "charge",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "4f05b7b4be8042d2",
+    "fault": "processor_unavailable",
+    "currency_code": "INR",
+    "message": "Payment processor temporarily unavailable"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "attempt": 3,
+    "fault": "payment_retry",
+    "message": "charge failed: rpc error: code = Unavailable desc = Payment processor temporarily unavailable",
+    "severity": "warning",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:18.045634347Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670278046,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "5103ed8e1a9464c6",
+    "currency_code": "INR",
+    "message": "PaymentService#Charge invoked"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "warn",
+    "time": 1797670278046,
+    "pid": 1,
+    "hostname": "7fdc99b14707",
+    "name": "paymentservice-server",
+    "component": "charge",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061",
+    "span_id": "5103ed8e1a9464c6",
+    "fault": "processor_unavailable",
+    "currency_code": "INR",
+    "message": "Payment processor temporarily unavailable"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "attempt": 4,
+    "fault": "payment_retry",
+    "message": "charge failed: rpc error: code = Unavailable desc = Payment processor temporarily unavailable",
+    "severity": "warning",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:18.04634466Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "message": "[PlaceOrder] failed to charge card: could not charge the card: rpc error: code = Unavailable desc = Payment processor temporarily unavailable",
+    "severity": "error",
+    "span_id": "10439585cdbfde88",
+    "timestamp": "2026-12-19T08:51:18.046374111Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "frontend",
+   "line": {
+    "error": "failed to complete the order: rpc error: code = Internal desc = failed to charge card: could not charge the card: rpc error: code = Unavailable desc = Payment processor temporarily unavailable",
+    "http.req.id": "4a4f62a2-681e-4d34-ac4c-71d829803f62",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "message": "request error",
+    "session": "3c4b54af-4c8e-4039-adc3-d849156bcfea",
+    "severity": "error",
+    "span_id": "74ce437ca8bd120b",
+    "timestamp": "2026-12-19T08:51:18.046691043Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  },
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "4a4f62a2-681e-4d34-ac4c-71d829803f62",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "http.resp.bytes": 4901,
+    "http.resp.status": 500,
+    "http.resp.took_ms": 263,
+    "message": "request complete",
+    "session": "3c4b54af-4c8e-4039-adc3-d849156bcfea",
+    "severity": "debug",
+    "span_id": "74ce437ca8bd120b",
+    "timestamp": "2026-12-19T08:51:18.046971109Z",
+    "trace_id": "18fadd9345acd62789e5fffc6d1d6061"
+   }
+  }
+ ]
+}

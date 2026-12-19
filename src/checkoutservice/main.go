@@ -38,6 +38,7 @@ import (
 
 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
 	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/resource"
@@ -292,11 +293,10 @@ func (cs *checkoutService) PlaceOrder(ctx context.Context, req *pb.PlaceOrderReq
 		multPrice := money.MultiplySlow(*it.Cost, uint32(it.GetItem().GetQuantity()))
 		total = money.Must(money.Sum(total, multPrice))
 	}
-	if req.UserCurrency == "INR" && os.Getenv("FAULT_INR_TOTAL") == "1" {
-		// A small fee discrepancy intentionally remains visible in the charged amount.
-		total.Units++
-		tlog.WithFields(logrus.Fields{"fault": "inr_total_mismatch", "charged_units": total.Units, "currency_code": total.CurrencyCode}).Warn("checkout total adjusted")
-	}
+	trace.SpanFromContext(ctx).SetAttributes(
+		attribute.String("order.currency", total.CurrencyCode),
+		attribute.Int64("order.total_units", total.Units),
+		attribute.Int("order.item_count", len(prep.orderItems)))
 
 	txID, err := cs.chargeCard(ctx, &total, req.CreditCard)
 	if err != nil {
@@ -426,21 +426,16 @@ func (cs *checkoutService) convertCurrency(ctx context.Context, from *pb.Money, 
 func (cs *checkoutService) chargeCard(ctx context.Context, amount *pb.Money, paymentInfo *pb.CreditCardInfo) (string, error) {
 	request := &pb.ChargeRequest{Amount: amount, CreditCard: paymentInfo}
 	client := pb.NewPaymentServiceClient(cs.paymentSvcConn)
-	attempts := 1
-	if os.Getenv("FAULT_RETRY_STORM") == "1" {
-		attempts = 4
+	var transactionID string
+	err := paymentRetries.do(ctx, func(ctx context.Context) error {
+		resp, err := client.Charge(ctx, request)
+		transactionID = resp.GetTransactionId()
+		return err
+	})
+	if err != nil {
+		return "", fmt.Errorf("could not charge the card: %w", err)
 	}
-	for attempt := 1; attempt <= attempts; attempt++ {
-		paymentResp, err := client.Charge(ctx, request)
-		if err == nil {
-			return paymentResp.GetTransactionId(), nil
-		}
-		logWithTrace(ctx).WithFields(logrus.Fields{"attempt": attempt, "fault": "payment_retry"}).Warnf("charge failed: %v", err)
-		if attempt == attempts {
-			return "", fmt.Errorf("could not charge the card: %+v", err)
-		}
-	}
-	return "", fmt.Errorf("payment retry exhausted")
+	return transactionID, nil
 }
 
 func (cs *checkoutService) shipOrder(ctx context.Context, address *pb.Address, items []*pb.CartItem) (string, error) {

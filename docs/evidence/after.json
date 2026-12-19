@@ -1,0 +1,32 @@
+{
+  "build": "after",
+  "measured_at": "2026-12-19T09:04:40Z",
+  "normal": {
+    "payment_failure_rate": 0.12,
+    "k6_orders": 450,
+    "checkout_p50_ms": 9.4,
+    "checkout_p95_ms": 28.8,
+    "checkout_p99_ms": 38.2,
+    "order_success": 1,
+    "slo_thresholds_passed": true,
+    "payment_calls_per_order": 1.13,
+    "audits_wrong_amount": 0,
+    "audits_correct": 5,
+    "catalog_memory_growth_mib": 2.6,
+    "catalog_calls": 1728
+  },
+  "brownout": {
+    "payment_failure_rate": 0.9,
+    "k6_orders": 300,
+    "checkout_p50_ms": 6.1,
+    "checkout_p95_ms": 20.2,
+    "checkout_p99_ms": 32.0,
+    "order_success": 0.0867,
+    "slo_thresholds_passed": false,
+    "payment_calls_per_order": 1.11,
+    "audits_wrong_amount": 0,
+    "audits_correct": 0,
+    "catalog_memory_growth_mib": -0.0,
+    "catalog_calls": 1206
+  }
+}

@@ -1,0 +1,26 @@
+# The original, faulty services ("before"). Use with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.baseline.yml up -d
+# Build the images once with scripts/build-baseline.sh (source comes from git).
+services:
+  checkoutservice:
+    image: localkart/checkoutservice:baseline
+    build: ./.baseline/src/checkoutservice
+    environment:
+      FAULT_RETRY_STORM: "1"
+      FAULT_INR_TOTAL: "1"
+  cartservice:
+    image: localkart/cartservice:baseline
+    build: ./.baseline/src/cartservice/src
+    environment:
+      FAULT_SLOW_REDIS: "1"
+  productcatalogservice:
+    image: localkart/productcatalogservice:baseline
+    build: ./.baseline/src/productcatalogservice
+    environment:
+      FAULT_CATALOG_LEAK: "1"
+  paymentservice:
+    image: localkart/paymentservice:baseline
+    build: ./.baseline/src/paymentservice
+  currencyservice:
+    image: localkart/currencyservice:baseline
+    build: ./.baseline/src/currencyservice

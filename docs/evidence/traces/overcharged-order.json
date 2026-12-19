@@ -1,0 +1,421 @@
+{
+ "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+ "spans": [
+  {
+   "service": "frontend",
+   "name": "POST",
+   "kind": "server",
+   "spanId": "1a69314f340c1c9e",
+   "parentSpanId": "d91f679cf6dde9f8",
+   "durationMs": 263.263463,
+   "status": null
+  },
+  {
+   "service": "frontend",
+   "name": "hipstershop.CheckoutService/PlaceOrder",
+   "kind": "client",
+   "spanId": "078120f199a2ecc3",
+   "parentSpanId": "1a69314f340c1c9e",
+   "durationMs": 261.033273,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CheckoutService/PlaceOrder",
+   "kind": "server",
+   "spanId": "35469743a83e4b9b",
+   "parentSpanId": "078120f199a2ecc3",
+   "durationMs": 260.474315,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CartService/GetCart",
+   "kind": "client",
+   "spanId": "2793458319363ad9",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 252.543041,
+   "status": null
+  },
+  {
+   "service": "cartservice",
+   "name": "POST /hipstershop.CartService/GetCart",
+   "kind": "server",
+   "spanId": "890031514f7b53b8",
+   "parentSpanId": "2793458319363ad9",
+   "durationMs": 251.8998,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.ProductCatalogService/GetProduct",
+   "kind": "client",
+   "spanId": "6d41383cb2d734c4",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 0.814895,
+   "status": null
+  },
+  {
+   "service": "productcatalogservice",
+   "name": "hipstershop.ProductCatalogService/GetProduct",
+   "kind": "server",
+   "spanId": "a1618295da31f486",
+   "parentSpanId": "6d41383cb2d734c4",
+   "durationMs": 0.216211,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.ShippingService/GetQuote",
+   "kind": "client",
+   "spanId": "1a11c099370298d6",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 0.852148,
+   "status": null
+  },
+  {
+   "service": "shippingservice",
+   "name": "hipstershop.ShippingService/GetQuote",
+   "kind": "server",
+   "spanId": "3ac15190247ada28",
+   "parentSpanId": "1a11c099370298d6",
+   "durationMs": 0.225215,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CurrencyService/Convert",
+   "kind": "client",
+   "spanId": "ad1a77e87d61667f",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 1.79981,
+   "status": null
+  },
+  {
+   "service": "currencyservice",
+   "name": "grpc.hipstershop.CurrencyService/Convert",
+   "kind": "server",
+   "spanId": "0c7f4dc6a5c5ca98",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.21504,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.PaymentService/Charge",
+   "kind": "client",
+   "spanId": "e5ee15559a2e981b",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 1.981233,
+   "status": null
+  },
+  {
+   "service": "paymentservice",
+   "name": "grpc.hipstershop.PaymentService/Charge",
+   "kind": "server",
+   "spanId": "91dad37cb57f4732",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.228352,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.ShippingService/ShipOrder",
+   "kind": "client",
+   "spanId": "908189c09b41e5bc",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 0.806686,
+   "status": null
+  },
+  {
+   "service": "shippingservice",
+   "name": "hipstershop.ShippingService/ShipOrder",
+   "kind": "server",
+   "spanId": "107939a4df4a0151",
+   "parentSpanId": "908189c09b41e5bc",
+   "durationMs": 0.315271,
+   "status": null
+  },
+  {
+   "service": "checkoutservice",
+   "name": "hipstershop.CartService/EmptyCart",
+   "kind": "client",
+   "spanId": "4419219d92444c23",
+   "parentSpanId": "35469743a83e4b9b",
+   "durationMs": 1.041468,
+   "status": null
+  },
+  {
+   "service": "cartservice",
+   "name": "POST /hipstershop.CartService/EmptyCart",
+   "kind": "server",
+   "spanId": "96923b427cd9da68",
+   "parentSpanId": "4419219d92444c23",
+   "durationMs": 0.5635,
+   "status": null
+  },
+  {
+   "service": "frontend",
+   "name": "hipstershop.CurrencyService/GetSupportedCurrencies",
+   "kind": "client",
+   "spanId": "36943f2d44958382",
+   "parentSpanId": "1a69314f340c1c9e",
+   "durationMs": 1.70805,
+   "status": null
+  },
+  {
+   "service": "currencyservice",
+   "name": "grpc.hipstershop.CurrencyService/GetSupportedCurrencies",
+   "kind": "server",
+   "spanId": "1a629367c1f976fc",
+   "parentSpanId": "0000000000000000",
+   "durationMs": 0.241408,
+   "status": null
+  }
+ ],
+ "logs": [
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "9bb1a1cc-71f3-4f0e-b5d1-d1b2d46f9501",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "message": "request started",
+    "session": "66962bef-a652-47cc-b2e0-2ebf83eec9ba",
+    "severity": "debug",
+    "span_id": "1a69314f340c1c9e",
+    "timestamp": "2026-12-19T08:49:20.392689871Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "9bb1a1cc-71f3-4f0e-b5d1-d1b2d46f9501",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "message": "placing order",
+    "session": "66962bef-a652-47cc-b2e0-2ebf83eec9ba",
+    "severity": "debug",
+    "span_id": "1a69314f340c1c9e",
+    "timestamp": "2026-12-19T08:49:20.392758506Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "message": "[PlaceOrder] user_id=\"66962bef-a652-47cc-b2e0-2ebf83eec9ba\" user_currency=\"INR\"",
+    "severity": "info",
+    "span_id": "35469743a83e4b9b",
+    "timestamp": "2026-12-19T08:49:20.393216916Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "cartservice",
+   "line": {
+    "severity": "info",
+    "message": "GetCart",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "span_id": "890031514f7b53b8"
+   }
+  },
+  {
+   "service": "productcatalogservice",
+   "line": {
+    "extra_latency_ms": 0,
+    "message": "[GetProduct] found product",
+    "product_id": "9SIQT8TOJO",
+    "severity": "info",
+    "span_id": "a1618295da31f486",
+    "timestamp": "2026-12-19T08:49:20.646333981Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "shippingservice",
+   "line": {
+    "message": "[GetQuote] received request",
+    "severity": "info",
+    "span_id": "3ac15190247ada28",
+    "timestamp": "2026-12-19T08:49:20.647201363Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "shippingservice",
+   "line": {
+    "message": "[GetQuote] completed request",
+    "severity": "info",
+    "span_id": "3ac15190247ada28",
+    "timestamp": "2026-12-19T08:49:20.647248066Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "currencyservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670160648,
+    "pid": 1,
+    "hostname": "defe1ad316e6",
+    "name": "currencyservice-server",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "span_id": "0c7f4dc6a5c5ca98",
+    "message": "conversion request successful"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "charged_units": 1070,
+    "currency_code": "INR",
+    "fault": "inr_total_mismatch",
+    "message": "checkout total adjusted",
+    "severity": "warning",
+    "span_id": "35469743a83e4b9b",
+    "timestamp": "2026-12-19T08:49:20.649436512Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670160650,
+    "pid": 1,
+    "hostname": "d8c21e75713f",
+    "name": "paymentservice-server",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "span_id": "91dad37cb57f4732",
+    "currency_code": "INR",
+    "message": "PaymentService#Charge invoked"
+   }
+  },
+  {
+   "service": "paymentservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670160650,
+    "pid": 1,
+    "hostname": "d8c21e75713f",
+    "name": "paymentservice-server",
+    "component": "charge",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "span_id": "91dad37cb57f4732",
+    "message": "Transaction processed: visa ending 1111     Amount: INR1070.661813357"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "message": "payment went through (transaction_id: 689f1486-ffff-41f1-b5ea-5cb894a9a8c5)",
+    "severity": "info",
+    "span_id": "35469743a83e4b9b",
+    "timestamp": "2026-12-19T08:49:20.651511557Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "shippingservice",
+   "line": {
+    "message": "[ShipOrder] received request",
+    "severity": "info",
+    "span_id": "107939a4df4a0151",
+    "timestamp": "2026-12-19T08:49:20.652066634Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "shippingservice",
+   "line": {
+    "message": "[ShipOrder] completed request",
+    "severity": "info",
+    "span_id": "107939a4df4a0151",
+    "timestamp": "2026-12-19T08:49:20.652155318Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "cartservice",
+   "line": {
+    "severity": "info",
+    "message": "EmptyCart",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "span_id": "96923b427cd9da68"
+   }
+  },
+  {
+   "service": "checkoutservice",
+   "line": {
+    "email": "sentinel@example.com",
+    "message": "order placed successfully (email service removed)",
+    "order_id": "14d729c0-fb89-11f1-aeb6-36f906d5323f",
+    "severity": "info",
+    "span_id": "35469743a83e4b9b",
+    "timestamp": "2026-12-19T08:49:20.653565921Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "tracking_id": "TQ-35861-171601659"
+   }
+  },
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "9bb1a1cc-71f3-4f0e-b5d1-d1b2d46f9501",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "message": "order placed",
+    "order": "14d729c0-fb89-11f1-aeb6-36f906d5323f",
+    "session": "66962bef-a652-47cc-b2e0-2ebf83eec9ba",
+    "severity": "info",
+    "span_id": "1a69314f340c1c9e",
+    "timestamp": "2026-12-19T08:49:20.653905063Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "currencyservice",
+   "line": {
+    "severity": "info",
+    "time": 1797670160655,
+    "pid": 1,
+    "hostname": "defe1ad316e6",
+    "name": "currencyservice-server",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "span_id": "1a629367c1f976fc",
+    "message": "Getting supported currencies..."
+   }
+  },
+  {
+   "service": "frontend",
+   "line": {
+    "http.req.id": "9bb1a1cc-71f3-4f0e-b5d1-d1b2d46f9501",
+    "http.req.method": "POST",
+    "http.req.path": "/cart/checkout",
+    "http.resp.bytes": 4799,
+    "http.resp.status": 200,
+    "http.resp.took_ms": 263,
+    "message": "request complete",
+    "session": "66962bef-a652-47cc-b2e0-2ebf83eec9ba",
+    "severity": "debug",
+    "span_id": "1a69314f340c1c9e",
+    "timestamp": "2026-12-19T08:49:20.655887899Z",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0"
+   }
+  },
+  {
+   "service": "sentinel",
+   "line": {
+    "severity": "error",
+    "message": "order audit",
+    "audit_result": "overcharged",
+    "trace_id": "78fedbfede9c93728d4b0415df0565a0",
+    "http_status": 200,
+    "shown_rupees": 1069.66,
+    "charged_rupees": 1070.66,
+    "delta_rupees": 1.0
+   }
+  }
+ ]
+}

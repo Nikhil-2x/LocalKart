@@ -2,10 +2,24 @@ global:
   scrape_interval: 15s
   evaluation_interval: 15s
 
+rule_files:
+  - /etc/prometheus/rules.yaml
+
 scrape_configs:
   - job_name: otel-collector
+    scrape_interval: 5s
     static_configs:
       - targets: [otel-collector:8889]
+  - job_name: docker-stats
+    static_configs:
+      - targets: [otel-collector:8890]
+    metric_relabel_configs:
+      - regex: container_id|container_hostname|container_image_name|container_runtime
+        action: labeldrop
+  - job_name: sentinel
+    scrape_interval: 5s
+    static_configs:
+      - targets: [sentinel:8090]
   - job_name: prometheus
     static_configs:
       - targets: [localhost:9090]

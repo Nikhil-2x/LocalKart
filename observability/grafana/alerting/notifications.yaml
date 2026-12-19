@@ -1,0 +1,50 @@
+# JSON-in-YAML: provisioned by Grafana at start-up. Explained in docs/SLO-AND-ALERTING.md
+{
+  "apiVersion": 1,
+  "contactPoints": [
+    {
+      "orgId": 1,
+      "name": "sentinel",
+      "receivers": [
+        {
+          "uid": "lk-sentinel",
+          "type": "webhook",
+          "settings": {
+            "url": "http://sentinel:8090/alert",
+            "httpMethod": "POST"
+          }
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "orgId": 1,
+      "receiver": "sentinel",
+      "group_by": [
+        "incident"
+      ],
+      "group_wait": "10s",
+      "group_interval": "1m",
+      "repeat_interval": "4h",
+      "routes": [
+        {
+          "receiver": "sentinel",
+          "object_matchers": [
+            [
+              "severity",
+              "=",
+              "info"
+            ]
+          ],
+          "group_by": [
+            "incident"
+          ],
+          "group_wait": "2m",
+          "group_interval": "30m",
+          "repeat_interval": "24h"
+        }
+      ]
+    }
+  ]
+}
