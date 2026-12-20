@@ -12,7 +12,6 @@ services:
     image: ghcr.io/grafanamumbai/localkart-frontend:latest
     build: ./src/frontend
     mem_limit: 192m
-    restart: unless-stopped
     ports: ["8080:8080"]
     environment:
       <<: *app-telemetry
@@ -29,7 +28,6 @@ services:
     image: localkart/checkoutservice:fixed
     build: ./src/checkoutservice
     mem_limit: 192m
-    restart: unless-stopped
     environment:
       <<: *app-telemetry
       PORT: "5050"
@@ -46,7 +44,6 @@ services:
     build:
       context: ./src/cartservice/src
     mem_limit: 256m
-    restart: unless-stopped
     environment:
       <<: *app-telemetry
       OTEL_SERVICE_NAME: cartservice
@@ -63,7 +60,6 @@ services:
     image: localkart/productcatalogservice:fixed
     build: ./src/productcatalogservice
     mem_limit: 256m
-    restart: unless-stopped
     environment:
       <<: *app-telemetry
       PORT: "3550"
@@ -75,7 +71,6 @@ services:
     image: localkart/currencyservice:fixed
     build: ./src/currencyservice
     mem_limit: 128m
-    restart: unless-stopped
     environment:
       <<: *app-telemetry
       PORT: "7000"
@@ -85,7 +80,6 @@ services:
     image: localkart/paymentservice:fixed
     build: ./src/paymentservice
     mem_limit: 128m
-    restart: unless-stopped
     environment:
       <<: *app-telemetry
       PORT: "50051"
@@ -98,7 +92,6 @@ services:
     image: ghcr.io/grafanamumbai/localkart-shippingservice:latest
     build: ./src/shippingservice
     mem_limit: 128m
-    restart: unless-stopped
     ports: ["127.0.0.1:8081:8081"]
     environment:
       <<: *app-telemetry
@@ -124,7 +117,6 @@ services:
     user: "0"  # docker_stats needs to read the Docker socket
     volumes: ["./observability/compose/otel-collector.yaml:/etc/otelcol-contrib/config.yaml:ro", "/var/run/docker.sock:/var/run/docker.sock:ro"]
     mem_limit: 512m
-    restart: unless-stopped
 
   prometheus:
     image: prom/prometheus:v2.55.1
@@ -152,7 +144,6 @@ services:
       GOMEMLIMIT: 800MiB  # at 192MiB searches time out after about an hour of traffic
     volumes: ["./observability/compose/tempo.yaml:/etc/tempo/config.yaml:ro", "tempo-data:/var/tempo"]
     mem_limit: 1g
-    restart: unless-stopped
 
   grafana:
     image: grafana/grafana:11.4.0
@@ -171,7 +162,6 @@ services:
     image: localkart/sentinel:latest
     build: ./src/sentinel
     mem_limit: 96m
-    restart: unless-stopped
     ports: ["127.0.0.1:8090:8090"]
     environment:
       GRAFANA_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
@@ -182,7 +172,6 @@ services:
     image: grafana/mcp-grafana:2.10.0
     command: ["-t", "streamable-http", "--address", "0.0.0.0:8000", "--allowed-hosts", "localhost:8000,127.0.0.1:8000", "--disable-write"]
     mem_limit: 128m
-    restart: unless-stopped
     ports: ["127.0.0.1:8000:8000"]
     environment:
       GRAFANA_URL: http://grafana:3000
